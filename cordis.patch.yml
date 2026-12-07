@@ -1,0 +1,7 @@
+# better-session-slider bundle patch: mount the Host half into the profile tree.
+#
+# The browser half rides the same package (`dsh.client` in package.json); this
+# row is the Host plugin that keeps the active workspace at the front.
+- insert:
+    - id: better-session-slider
+      name: 'better-session-slider'

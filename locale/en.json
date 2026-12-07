@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session hub",
+    "description": "Two missing pieces of sidebar session management. First, workspace groups can follow the latest session activity in each workspace, so the one you last talked in comes first; before the first reorder the plugin snapshots your existing workspace order, and setting mode to manual on the next start writes it back and stops reordering, so manual order is never lost. Second, session actions: the row menu gains a permanent delete entry (two-click confirmation, running sessions refused, removes the log directory under $DSH_HOME/sessions), and a Batch button in the sidebar footer archives, unarchives or deletes every session of one workspace. It never changes how rows look and never reloads the page."
+  }
+}
