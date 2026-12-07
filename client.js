@@ -13,8 +13,8 @@
  * innermost element that carries the state (outer wrappers carry it too).
  */
 
-const UNREAD_DOT_COLOR = '#e5484d'
-const UNREAD_DOT_PX = 12
+const UNREAD_DOT_COLOR = '#ff2b2b'
+const UNREAD_DOT_PX = 14
 const STYLE_ID = 'better-session-sidebar-styles'
 const DELETE_ENDPOINT = '/api/better-session-sidebar/session/delete'
 const WORKSPACES_ENDPOINT = '/api/better-session-sidebar/workspaces'
@@ -269,13 +269,14 @@ window.__ModuleLoader__.load({
           const style = document.createElement('style')
           style.id = STYLE_ID
           style.textContent = [
-            '/* better-session-sidebar: repaint the unread-completion marker red.',
-            ' * The marker is built from nested elements and pseudo-elements that',
-            ' * all carry the same state, and its circle is painted with a',
-            ' * background image, so every layer is reset to a plain red disc.',
-            ' * The size is pinned on all sides: an inline span ignores width and',
-            ' * height, and a flex parent would stretch a bare box into a pill. */',
-            '[data-state="done"] {',
+            '/* better-session-sidebar: one vivid red disc for every status marker',
+            ' * except the running spinner. The host builds these markers from',
+            ' * nested elements and pseudo-elements that repeat the state, and',
+            ' * paints the circle with a background image, so every layer is reset',
+            ' * to a plain filled disc. The size is pinned on all sides: an inline',
+            ' * span ignores width and height, and a flex parent would stretch a',
+            ' * bare box into a pill. */',
+            '[data-state]:not([data-state="ongoing"]) {',
             '  display: inline-block !important;',
             '  box-sizing: border-box !important;',
             '  padding: 0 !important;',
@@ -291,13 +292,13 @@ window.__ModuleLoader__.load({
             `  background: ${UNREAD_DOT_COLOR} !important;`,
             '  background-image: none !important;',
             '}',
-            '[data-state="done"]::before,',
-            '[data-state="done"]::after {',
+            '[data-state]:not([data-state="ongoing"])::before,',
+            '[data-state]:not([data-state="ongoing"])::after {',
             `  background: ${UNREAD_DOT_COLOR} !important;`,
             '  background-image: none !important;',
             '  border-radius: 50% !important;',
             '}',
-            '[data-state="done"] > * {',
+            '[data-state]:not([data-state="ongoing"]) > * {',
             `  background: ${UNREAD_DOT_COLOR} !important;`,
             '  background-image: none !important;',
             '  border-radius: 50% !important;',
