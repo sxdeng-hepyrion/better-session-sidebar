@@ -1,4 +1,4 @@
-# better-session-slider
+# better-session-sidebar
 
 Two session-management tweaks for the DSH sidebar: workspace groups can follow the latest activity without losing the order you had, and every session row carries a state marker.
 
@@ -8,7 +8,7 @@ Workspace groups render in the Host's durable workspace order; the "last updated
 
 The important part is that it does **not** throw away your arrangement:
 
-- before the very first reorder it saves the current order as a snapshot (`$DSH_HOME/better-session-slider/order.json`);
+- before the very first reorder it saves the current order as a snapshot (`$DSH_HOME/better-session-sidebar/order.json`);
 - later reorders never overwrite that snapshot;
 - setting `mode` to `manual` and restarting writes the snapshot back exactly and stops reordering.
 
@@ -35,10 +35,10 @@ Deleting no longer reloads the page (that `location.reload()` was the flash you 
 
 ## Configuration
 
-Override the `config` of the `better-session-slider` row in the profile's `cordis.patch.yml`:
+Override the `config` of the `better-session-sidebar` row in the profile's `cordis.patch.yml`:
 
 ```yaml
-- id: better-session-slider
+- id: better-session-sidebar
   config:
     mode: activity      # activity: reorder by activity; manual: restore the snapshot and stop
     debounceMs: 4000
@@ -51,9 +51,9 @@ Override the `config` of the `better-session-slider` row in the profile's `cordi
 
 Turning one off needs neither an uninstall nor disabling the whole plugin: set the boolean in `features`. Host-side features (ordering, delete, batch) take effect when the plugin reloads — restart DSH if the edit does not hot-reload; the browser-side switches (`delete`, `batch`, `redMarker`) are read from the Host when the page loads, so a refresh applies them.
 
-To stop the plugin entirely while keeping it installed, switch `better-session-slider` off on the Plugins page (dsh-market writes a `- id: better-session-slider` + `disabled: true` row into `cordis.patch.yml`). Config and the order snapshot stay, and re-enabling resumes. Only "Remove plugin" uninstalls it.
+To stop the plugin entirely while keeping it installed, switch `better-session-sidebar` off on the Plugins page (dsh-market writes a `- id: better-session-sidebar` + `disabled: true` row into `cordis.patch.yml`). Config and the order snapshot stay, and re-enabling resumes. Only "Remove plugin" uninstalls it.
 
-The state file is `$DSH_HOME/better-session-slider/order.json` and holds `mode` plus `manualOrder`. Deleting it starts over: the next launch snapshots whatever order exists then.
+The state file is `$DSH_HOME/better-session-sidebar/order.json` and holds `mode` plus `manualOrder`. Deleting it starts over: the next launch snapshots whatever order exists then.
 
 ## Limitations
 
@@ -66,7 +66,7 @@ The state file is `$DSH_HOME/better-session-slider/order.json` and holds `mode` 
 
 ## Install
 
-Local directory: DSH **Plugins** → **Add plugin** → pick this directory, or use `plugin_manager` `install_bundle` with this directory as the target. From npm: `dsh plugin add better-session-slider`.
+Local directory: DSH **Plugins** → **Add plugin** → pick this directory, or use `plugin_manager` `install_bundle` with this directory as the target. From npm: `dsh plugin add better-session-sidebar`.
 
 The Host half applies immediately; the browser half needs one page reload.
 

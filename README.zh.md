@@ -1,4 +1,4 @@
-# better-session-slider
+# better-session-sidebar
 
 给 DSH 侧栏补两处会话管理:工作区可以按"最近活动"排序(原来的顺序会被完整保留,随时可还原),每条会话左边都有一个状态格标记。
 
@@ -8,7 +8,7 @@
 
 关键在于它**不丢掉你原来的顺序**:
 
-- 第一次真正重排之前,插件把当时的工作区顺序存成快照(`$DSH_HOME/better-session-slider/order.json`);
+- 第一次真正重排之前,插件把当时的工作区顺序存成快照(`$DSH_HOME/better-session-sidebar/order.json`);
 - 之后无论重排多少次,快照都不会被覆盖;
 - 把 `mode` 设成 `manual` 重启一次,插件按快照把顺序原样写回去,并且不再按活动重排。
 
@@ -35,10 +35,10 @@
 
 ## 配置
 
-在 profile 的 `cordis.patch.yml` 里覆盖 `better-session-slider` 行的 `config`:
+在 profile 的 `cordis.patch.yml` 里覆盖 `better-session-sidebar` 行的 `config`:
 
 ```yaml
-- id: better-session-slider
+- id: better-session-sidebar
   config:
     mode: activity      # activity: 按活动排序;manual: 按快照还原并停止重排
     debounceMs: 4000
@@ -51,9 +51,9 @@
 
 关掉某一项不需要卸载插件,也不用禁用整个插件:改这个 `features` 里对应的布尔值即可。宿主侧改动(排序、删除、批量)在插件重新加载后生效——保存后若没有自动热重载,重启一次 DSH;浏览器侧的开关(`delete`/`batch`/`redMarker`)是页面加载时向宿主读取的,改完刷新页面即可。
 
-想整体停用但保留安装:在「插件」页把 `better-session-slider` 关掉(dsh-market 会往 `cordis.patch.yml` 写一条 `- id: better-session-slider` + `disabled: true`),配置与顺序快照都留着,重新启用即恢复。真正的卸载才需要「移除插件」。
+想整体停用但保留安装:在「插件」页把 `better-session-sidebar` 关掉(dsh-market 会往 `cordis.patch.yml` 写一条 `- id: better-session-sidebar` + `disabled: true`),配置与顺序快照都留着,重新启用即恢复。真正的卸载才需要「移除插件」。
 
-状态文件:`$DSH_HOME/better-session-slider/order.json`,存 `mode` 和 `manualOrder`。删掉它等价于"重新开始":下次启动会以当时的顺序作为新快照。
+状态文件:`$DSH_HOME/better-session-sidebar/order.json`,存 `mode` 和 `manualOrder`。删掉它等价于"重新开始":下次启动会以当时的顺序作为新快照。
 
 ## 限制
 
@@ -66,7 +66,7 @@
 
 ## 安装
 
-本地目录:DSH 的「插件」→「添加插件」→ 选择本目录;或 `plugin_manager` 的 `install_bundle` 指向本目录。从 npm:`dsh plugin add better-session-slider`。
+本地目录:DSH 的「插件」→「添加插件」→ 选择本目录;或 `plugin_manager` 的 `install_bundle` 指向本目录。从 npm:`dsh plugin add better-session-sidebar`。
 
 宿主部分装好即生效,浏览器部分需要刷新一次页面。
 

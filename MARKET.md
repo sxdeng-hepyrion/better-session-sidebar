@@ -23,7 +23,7 @@ dsh-market 自己不维护目录,列表来自 [awesome-dsh-plugin](https://githu
 分类:`Sessions & Messages` / `UI Enhancements` 里选一个,建议按主要用途放。
 
 ```markdown
-- [sxdeng-hepyrion/better-session-slider](https://github.com/sxdeng-hepyrion/better-session-slider) - Sidebar session management: workspace groups follow the most recently active session (the previous order is snapshotted and can be restored with `mode: manual`), and every idle session row gets a muted state dot in the 16px cell the Host leaves empty.
+- [sxdeng-hepyrion/better-session-sidebar](https://github.com/sxdeng-hepyrion/better-session-sidebar) - Sidebar session management: workspace groups follow the most recently active session (the previous order is snapshotted and can be restored with `mode: manual`), and every idle session row gets a muted state dot in the 16px cell the Host leaves empty.
 ```
 
 英文描述刻意写清了"空闲行"和"可还原顺序"这两点,因为这两条是评审会核对的边界;不要写成"三色状态圆点",那会与源码不符。
@@ -35,7 +35,7 @@ npm login
 npm publish --access public
 ```
 
-之后 `dsh plugin add better-session-slider` 任何人都能装,再向上游提 PR。
+之后 `dsh plugin add better-session-sidebar` 任何人都能装,再向上游提 PR。
 
 ## 备注
 

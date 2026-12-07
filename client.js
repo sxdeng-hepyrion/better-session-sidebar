@@ -1,5 +1,5 @@
 /**
- * Browser half of better-session-slider.
+ * Browser half of better-session-sidebar.
  *
  * Session management entries: a permanent delete item in the row menu, and a
  * "Batch" button in the sidebar footer that opens a workspace-by-workspace panel
@@ -15,16 +15,16 @@
 
 const UNREAD_DOT_COLOR = '#e5484d'
 const UNREAD_DOT_PX = 12
-const STYLE_ID = 'better-session-slider-styles'
-const DELETE_ENDPOINT = '/api/better-session-slider/session/delete'
-const WORKSPACES_ENDPOINT = '/api/better-session-slider/workspaces'
-const BATCH_ENDPOINT = '/api/better-session-slider/workspaces/batch'
-const CONFIG_ENDPOINT = '/api/better-session-slider/config'
+const STYLE_ID = 'better-session-sidebar-styles'
+const DELETE_ENDPOINT = '/api/better-session-sidebar/session/delete'
+const WORKSPACES_ENDPOINT = '/api/better-session-sidebar/workspaces'
+const BATCH_ENDPOINT = '/api/better-session-sidebar/workspaces/batch'
+const CONFIG_ENDPOINT = '/api/better-session-sidebar/config'
 const FOOTER_SLOT = 'sidebar.footer.action'
 const DEFAULTS = { delete: true, batch: true, redMarker: true }
 
 window.__ModuleLoader__.load({
-  id: 'better-session-slider',
+  id: 'better-session-sidebar',
   factory(require) {
     const React = require('react')
     const h = React.createElement
@@ -269,7 +269,7 @@ window.__ModuleLoader__.load({
           const style = document.createElement('style')
           style.id = STYLE_ID
           style.textContent = [
-            '/* better-session-slider: repaint the unread-completion marker red.',
+            '/* better-session-sidebar: repaint the unread-completion marker red.',
             ' * The marker is built from nested elements and pseudo-elements that',
             ' * all carry the same state, and its circle is painted with a',
             ' * background image, so every layer is reset to a plain red disc.',
@@ -311,7 +311,7 @@ window.__ModuleLoader__.load({
           if (features.delete) {
             ctx.slots.inject('sidebar.workspaces.session.menu.item', () => ctx.slots.register({
               name: 'sidebar.workspaces.session.menu.item',
-              id: 'better-session-slider-delete',
+              id: 'better-session-sidebar-delete',
               order: 100,
             }, DeleteSessionEntry))
           }
@@ -319,7 +319,7 @@ window.__ModuleLoader__.load({
             try {
               ctx.slots.inject(FOOTER_SLOT, () => ctx.slots.register({
                 name: FOOTER_SLOT,
-                id: 'better-session-slider-batch',
+                id: 'better-session-sidebar-batch',
                 order: 50,
               }, BatchButton))
             } catch {

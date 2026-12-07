@@ -1,5 +1,5 @@
 {
-  "name": "better-session-slider",
+  "name": "better-session-sidebar",
   "version": "0.2.0",
   "description": "Sidebar session management for DeepSeek Harness: workspace groups ordered by latest activity, permanent session deletion from the row menu, and batch archive / delete by workspace.",
   "license": "MIT",
@@ -33,11 +33,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sxdeng-hepyrion/better-session-slider.git"
+    "url": "git+https://github.com/sxdeng-hepyrion/better-session-sidebar.git"
   },
-  "homepage": "https://github.com/sxdeng-hepyrion/better-session-slider#readme",
+  "homepage": "https://github.com/sxdeng-hepyrion/better-session-sidebar#readme",
   "bugs": {
-    "url": "https://github.com/sxdeng-hepyrion/better-session-slider/issues"
+    "url": "https://github.com/sxdeng-hepyrion/better-session-sidebar/issues"
   },
   "engines": {
     "dsh": ">=0.2.0-0"

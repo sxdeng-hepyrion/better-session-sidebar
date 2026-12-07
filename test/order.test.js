@@ -42,7 +42,7 @@ test('a saved order with a different length is ignored rather than applied parti
 })
 
 test('readState survives a missing, malformed, or partial file', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'better-session-slider-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'better-session-sidebar-'))
   const file = path.join(dir, 'order.json')
   assert.deepEqual(readState(file), {})
   fs.writeFileSync(file, 'not json', 'utf8')

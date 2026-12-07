@@ -1,5 +1,5 @@
 /**
- * better-session-slider — session-management tweaks for the DSH sidebar.
+ * better-session-sidebar — session-management tweaks for the DSH sidebar.
  *
  * 1. Workspace ordering by activity. The sidebar renders workspace groups in the
  *    registry's durable order, so "last updated" only reorders sessions inside a
@@ -18,15 +18,15 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-export const name = 'better-session-slider'
+export const name = 'better-session-sidebar'
 
 const DEFAULT_DEBOUNCE_MS = 4000
 const MIN_DEBOUNCE_MS = 250
 const STATE_VERSION = 1
-const DELETE_PATH = '/api/better-session-slider/session/delete'
-const CONFIG_PATH = '/api/better-session-slider/config'
-const WORKSPACES_PATH = '/api/better-session-slider/workspaces'
-const BATCH_PATH = '/api/better-session-slider/workspaces/batch'
+const DELETE_PATH = '/api/better-session-sidebar/session/delete'
+const CONFIG_PATH = '/api/better-session-sidebar/config'
+const WORKSPACES_PATH = '/api/better-session-sidebar/workspaces'
+const BATCH_PATH = '/api/better-session-sidebar/workspaces/batch'
 const BODY_LIMIT_BYTES = 4096
 
 /**
@@ -102,7 +102,7 @@ export function apply(ctx, config) {
   }
   const configuredMode = options.mode === 'manual' ? 'manual' : 'activity'
   const home = resolveHome()
-  const stateFile = path.join(home, 'better-session-slider', 'order.json')
+  const stateFile = path.join(home, 'better-session-sidebar', 'order.json')
 
   let registry = null
   let mode = configuredMode
@@ -118,7 +118,7 @@ export function apply(ctx, config) {
       fs.mkdirSync(path.dirname(stateFile), { recursive: true })
       fs.writeFileSync(stateFile, `${JSON.stringify({ version: STATE_VERSION, mode, manualOrder }, null, 2)}\n`, 'utf8')
     } catch (error) {
-      log(ctx, 'warn', `better-session-slider: 无法保存顺序快照: ${error?.message ?? error}`)
+      log(ctx, 'warn', `better-session-sidebar: 无法保存顺序快照: ${error?.message ?? error}`)
     }
   }
 
@@ -134,7 +134,7 @@ export function apply(ctx, config) {
       try {
         await registry.insertBefore(id)
       } catch (error) {
-        log(ctx, 'warn', `better-session-slider: 恢复顺序失败 (${id}): ${error?.message ?? error}`)
+        log(ctx, 'warn', `better-session-sidebar: 恢复顺序失败 (${id}): ${error?.message ?? error}`)
       }
     }
   }
@@ -159,7 +159,7 @@ export function apply(ctx, config) {
       if (next === undefined) return
       await registry.insertBefore(workspaceId, ids[0])
     } catch (error) {
-      log(ctx, 'warn', `better-session-slider: 调整工作区顺序失败: ${error?.message ?? error}`)
+      log(ctx, 'warn', `better-session-sidebar: 调整工作区顺序失败: ${error?.message ?? error}`)
     } finally {
       flushPending = false
     }
@@ -243,7 +243,7 @@ export function apply(ctx, config) {
           try {
             await workspace.detachSession(sessionId)
           } catch (error) {
-            log(ctx, 'warn', `better-session-slider: 从工作区摘除会话失败: ${error?.message ?? error}`)
+            log(ctx, 'warn', `better-session-sidebar: 从工作区摘除会话失败: ${error?.message ?? error}`)
           }
         }
       }
@@ -258,7 +258,7 @@ export function apply(ctx, config) {
   async function start() {
     registry = await waitForService(ctx, 'workspaceRegistry')
     if (registry === null) {
-      log(ctx, 'warn', 'better-session-slider: workspaceRegistry 未就绪,按活动排序未启用')
+      log(ctx, 'warn', 'better-session-sidebar: workspaceRegistry 未就绪,按活动排序未启用')
     } else if (features.ordering) {
       const ready = await waitForWorkspaces(registry, 15000)
       if (ready) {
@@ -271,7 +271,7 @@ export function apply(ctx, config) {
           saveState()
         } else if (plan.action === 'restore') {
           await restoreOrder(plan.order)
-          log(ctx, 'info', 'better-session-slider: 已恢复原有工作区顺序')
+          log(ctx, 'info', 'better-session-sidebar: 已恢复原有工作区顺序')
         }
         refreshMembership()
         ctx.on('session/event', (session) => {
@@ -283,13 +283,13 @@ export function apply(ctx, config) {
           const interval = setInterval(refreshMembership, 60_000)
           return () => { disposed = true; if (timer !== null) clearTimeout(timer); clearInterval(interval) }
         })
-        log(ctx, 'info', `better-session-slider: mode=${mode}${manualOrder ? ',已保留原有顺序快照' : ''}`)
+        log(ctx, 'info', `better-session-sidebar: mode=${mode}${manualOrder ? ',已保留原有顺序快照' : ''}`)
       }
     }
 
     const webServer = safeGet(ctx, 'webServer')
     if (!webServer || typeof webServer.register !== 'function') {
-      log(ctx, 'warn', 'better-session-slider: webServer 不可用,删除入口未启用')
+      log(ctx, 'warn', 'better-session-sidebar: webServer 不可用,删除入口未启用')
       return
     }
     ctx.effect(() => {
@@ -298,7 +298,7 @@ export function apply(ctx, config) {
         try {
           disposers.push(webServer.register(route))
         } catch (error) {
-          log(ctx, 'warn', `better-session-slider: 路由 ${route.path} 未注册: ${error?.message ?? error}`)
+          log(ctx, 'warn', `better-session-sidebar: 路由 ${route.path} 未注册: ${error?.message ?? error}`)
         }
       }
       const guard = (req, res) => {
@@ -346,7 +346,7 @@ export function apply(ctx, config) {
             return
           }
           const result = await deleteSession(ctx, sessionId)
-          log(ctx, 'info', `better-session-slider: 删除请求 ${sessionId} -> ${result.status}`)
+          log(ctx, 'info', `better-session-sidebar: 删除请求 ${sessionId} -> ${result.status}`)
           send(res, result.status, result.body)
         },
       })
@@ -427,7 +427,7 @@ export function apply(ctx, config) {
               failures.push({ sessionId: id, message: String(error?.message ?? error) })
             }
           }
-          log(ctx, 'info', `better-session-slider: 批量 ${action} 工作区 ${workspace.title}: 成功 ${done},失败 ${failures.length}`)
+          log(ctx, 'info', `better-session-sidebar: 批量 ${action} 工作区 ${workspace.title}: 成功 ${done},失败 ${failures.length}`)
           send(res, 200, { ok: true, action, total: ids.length, done, failures: failures.slice(0, 20) })
         },
       })
@@ -443,7 +443,7 @@ export function apply(ctx, config) {
   }
 
   void start().catch((error) => {
-    log(ctx, 'warn', `better-session-slider: ${error?.message ?? error}`)
+    log(ctx, 'warn', `better-session-sidebar: ${error?.message ?? error}`)
   })
 }
 
