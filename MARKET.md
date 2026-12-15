@@ -15,18 +15,18 @@ dsh-market 自己不维护目录,列表来自 [awesome-dsh-plugin](https://githu
 - [x] `locale/zh.json` 与 `locale/en.json` 提供 `meta.title` / `meta.description`
 - [x] 描述只写已实现的行为,限制写在独立的"限度"一节
 - [ ] 发布到 npm(目录索引只收有 npm 版本号的插件)
-- [ ] 建 GitHub 仓库并推上去
-- [ ] 向上游目录提 PR
+- [x] 建 GitHub 仓库并推上去(`sxdeng-hepyrion/better-session-sidebar`)
+- [x] 向上游目录提 PR(awesome-dsh-plugin#23401)
 
 ## 建议条目
 
 分类:`Sessions & Messages` / `UI Enhancements` 里选一个,建议按主要用途放。
 
 ```markdown
-- [sxdeng-hepyrion/better-session-sidebar](https://github.com/sxdeng-hepyrion/better-session-sidebar) - Sidebar session management: workspace groups follow the most recently active session (the previous order is snapshotted and can be restored with `mode: manual`), and every idle session row gets a muted state dot in the 16px cell the Host leaves empty.
+- [sxdeng-hepyrion/better-session-sidebar](https://github.com/sxdeng-hepyrion/better-session-sidebar) - Sidebar session management for DSH: workspace groups are reordered by latest activity while the original order is snapshotted and restorable with `mode: manual`; a row menu can permanently delete a session, a Batch panel archives, unarchives or deletes all sessions of a workspace, and the finished-unread marker is repainted red.
 ```
 
-英文描述刻意写清了"空闲行"和"可还原顺序"这两点,因为这两条是评审会核对的边界;不要写成"三色状态圆点",那会与源码不符。
+英文描述写的是排序可还原、删除与批量操作、红点这三类实际行为;不要写成"三色状态圆点",那会与源码不符。
 
 ## 发布步骤
 

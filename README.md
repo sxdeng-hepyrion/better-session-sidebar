@@ -66,7 +66,7 @@ The state file is `$DSH_HOME/better-session-sidebar/order.json` and holds `mode`
 
 ## Install
 
-Local directory: DSH **Plugins** → **Add plugin** → pick this directory, or use `plugin_manager` `install_bundle` with this directory as the target. From npm: `dsh plugin add better-session-sidebar`.
+Local directory: DSH **Plugins** → **Add plugin** → pick this directory, or use `plugin_manager` `install_bundle` with this directory as the target. The package is ready for npm but has not been published yet; once it is, `dsh plugin add better-session-sidebar` installs it.
 
 The Host half applies immediately; the browser half needs one page reload.
 

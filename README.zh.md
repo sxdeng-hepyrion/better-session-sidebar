@@ -66,7 +66,7 @@
 
 ## 安装
 
-本地目录:DSH 的「插件」→「添加插件」→ 选择本目录;或 `plugin_manager` 的 `install_bundle` 指向本目录。从 npm:`dsh plugin add better-session-sidebar`。
+本地目录:DSH 的「插件」→「添加插件」→ 选择本目录;或 `plugin_manager` 的 `install_bundle` 指向本目录。包已具备 npm 发布条件,但尚未发布;发布后可用 `dsh plugin add better-session-sidebar` 安装。
 
 宿主部分装好即生效,浏览器部分需要刷新一次页面。
 
