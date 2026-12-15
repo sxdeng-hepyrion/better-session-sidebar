@@ -6,14 +6,17 @@
  * for archive / unarchive / delete. Both talk to routes this bundle's Host half
  * registers; the page is never reloaded, so nothing flashes.
  *
- * It also repaints the status dots of sidebar session rows red. The rule is
- * scoped to those rows, because the Host uses the same `data-state` dots in
- * file cards, tool calls and other panels. The circle is painted with a
- * `background`, so the rule has to reset the image, round the box and hit the
- * innermost elements that carry the state (outer wrappers carry it too).
+ * It also replaces the status dots of sidebar session rows with red or yellow
+ * discs: red for completed, failed and unread work, yellow while a session
+ * waits for an approval, plan review or answer. The rule is scoped to those
+ * rows, because the Host uses the same `data-state` dots in file cards, tool
+ * calls and other panels. The circle is painted with a `background`, so the
+ * rule has to reset the image, round the box and hit the innermost elements
+ * that carry the state (outer wrappers carry it too).
  */
 
 const UNREAD_DOT_COLOR = '#ff2b2b'
+const WAITING_DOT_COLOR = '#ffc400'
 const UNREAD_DOT_PX = 14
 const STYLE_ID = 'better-session-sidebar-styles'
 const DELETE_ENDPOINT = '/api/better-session-sidebar/session/delete'
@@ -271,16 +274,10 @@ window.__ModuleLoader__.load({
           // Session rows are the only place this override belongs. The Host uses
           // the same data-state dots in file cards, tool calls and panels too.
           const row = ':is([data-row-key^="session:"], [class*="sessionRow"])'
-          const marker = `:root body ${row} :is([data-state="done"], [data-state="warning"], [data-state="error"], [data-state="idle"])`
-          style.textContent = [
-            '/* better-session-sidebar: one vivid red disc for every status marker',
-            ' * in a sidebar session row, except the running spinner. The Host',
-            ' * builds these markers from nested elements and pseudo-elements that',
-            ' * repeat the state, and paints the circle with a background, so every',
-            ' * layer is reset to a plain filled disc. The size is pinned on all',
-            ' * sides: an inline span ignores width and height, and a flex parent',
-            ' * would stretch a bare box into a pill. */',
-            `${marker} {`,
+          const redMarker = `:root body ${row} :is([data-state="done"], [data-state="error"], [data-state="idle"])`
+          const waitingMarker = `:root body ${row} [data-state="warning"]`
+          const markerRules = (selector, color) => [
+            `${selector} {`,
             '  display: inline-block !important;',
             '  box-sizing: border-box !important;',
             '  padding: 0 !important;',
@@ -293,20 +290,32 @@ window.__ModuleLoader__.load({
             `  max-width: ${UNREAD_DOT_PX}px !important;`,
             `  max-height: ${UNREAD_DOT_PX}px !important;`,
             '  border-radius: 999px !important;',
-            `  background: ${UNREAD_DOT_COLOR} !important;`,
+            `  background: ${color} !important;`,
             '  background-image: none !important;',
             '}',
-            `${marker}::before,`,
-            `${marker}::after {`,
-            `  background: ${UNREAD_DOT_COLOR} !important;`,
-            '  background-image: none !important;',
-            '  border-radius: 999px !important;',
-            '}',
-            `${marker} > * {`,
-            `  background: ${UNREAD_DOT_COLOR} !important;`,
+            `${selector}::before,`,
+            `${selector}::after {`,
+            `  background: ${color} !important;`,
             '  background-image: none !important;',
             '  border-radius: 999px !important;',
             '}',
+            `${selector} > * {`,
+            `  background: ${color} !important;`,
+            '  background-image: none !important;',
+            '  border-radius: 999px !important;',
+            '}',
+          ]
+          style.textContent = [
+            '/* better-session-sidebar: vivid status discs for a sidebar session row,',
+            ' * except the running spinner: red for completed, failed or unread work,',
+            ' * yellow while the session waits for an approval, a plan review or an',
+            ' * answer. The Host builds these markers from nested elements and',
+            ' * pseudo-elements that repeat the state, and paints the circle with a',
+            ' * background, so every layer is reset to a plain filled disc. The size',
+            ' * is pinned on all sides: an inline span ignores width and height, and',
+            ' * a flex parent would stretch a bare box into a pill. */',
+            ...markerRules(redMarker, UNREAD_DOT_COLOR),
+            ...markerRules(waitingMarker, WAITING_DOT_COLOR),
           ].join('\n')
           document.head.appendChild(style)
           return () => style.remove()
