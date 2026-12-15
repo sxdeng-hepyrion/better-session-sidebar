@@ -14,16 +14,16 @@ The important part is that it does **not** throw away your arrangement:
 
 Manual ordering still exists; activity ordering is an additional mode, and switching back is lossless.
 
-## 2. The row state marker: unread completion is red
+## 2. The row state marker: status dots in session rows are red
 
-The status cell before a row's title is mostly the Host's: an animated spinner while running, a green dot for an unread completion, a dot for a pending interaction, and nothing while idle.
+The status cell before a row's title is the Host's: an animated spinner while running, a green dot for an unread completion, a dot for a pending interaction, and nothing while idle.
 
-The plugin changes one thing: it repaints the unread-completion dot red. That took two attempts to get right:
+The plugin repaints every non-running status dot in a sidebar session row red. The rule is scoped to session rows (the `data-row-key="session:<id>"` attribute, with the generated `sessionRow` class name as a fallback), because the Host renders the same `data-state` dots in file cards, tool calls and other panels. That took two attempts to get right:
 
 - The Host paints the disc with a `background` image and repeats `data-state` on more than one element, so the first rule only set `background-color` and produced a red square around the leftover green disc.
-- The current rule resets `background`/`background-image`, rounds every layer, sizes them back to 12px, and covers pseudo-elements and children too.
+- The current rule resets `background`/`background-image`, rounds every layer, sizes them to 14px, and covers pseudo-elements and children too.
 
-Idle rows get no marker at all (the earlier gray dot is gone), so a never-opened session stays blank. If a future Host build changes this markup the rule stops applying — the dot simply falls back to green.
+Idle rows get no marker at all (the earlier gray dot is gone), so a never-opened session stays blank. If a future Host build changes this markup the rule stops applying — the markers simply fall back to the Host colors.
 
 ## 3. Delete and batch operations
 
@@ -59,7 +59,7 @@ The state file is `$DSH_HOME/better-session-sidebar/order.json` and holds `mode`
 
 - Reordering happens only when a session appends a new durable event; merely opening an old session emits nothing.
 - The snapshot is the order from before the plugin's first reorder. If you drag workspaces afterwards, the snapshot does not follow, and `manual` restores the snapshot rather than your latest drag.
-- The red dot comes from a stylesheet override keyed on the Host's `data-state="done"` marker, scoped through the generated `sessionRow` class name. If a future Host build renames that class, the override stops applying silently (the dot falls back to green); nothing else breaks.
+- The red markers come from a stylesheet override keyed on the Host's state-dot `data-state` values, scoped to sidebar session rows by the row's `data-row-key="session:<id>"` attribute with the generated `sessionRow` class name as a fallback. If a future Host build changes both, the override stops applying silently (the markers fall back to the Host colors); nothing else is affected.
 - The idle gray dot does not separate "opened" from "never run": the Host treats both as idle, which matches the reading you asked for ("gray again after opening").
 - The running spinner is left exactly as the Host renders it. Making it red needs a second rule aimed at its stroke, not its background.
 - Dot size, color, opacity and the unread red are `DOT_PX` / `DOT_COLOR` / `DOT_OPACITY` / `UNREAD_DOT_COLOR` at the top of `client.js`.

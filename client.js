@@ -268,15 +268,19 @@ window.__ModuleLoader__.load({
         const paintMarker = () => ctx.effect(() => {
           const style = document.createElement('style')
           style.id = STYLE_ID
+          // Session rows are the only place this override belongs. The Host uses
+          // the same data-state dots in file cards, tool calls and panels too.
+          const row = ':is([data-row-key^="session:"], [class*="sessionRow"])'
+          const marker = `:root body ${row} :is([data-state="done"], [data-state="warning"], [data-state="error"], [data-state="idle"])`
           style.textContent = [
             '/* better-session-sidebar: one vivid red disc for every status marker',
-            ' * except the running spinner. The host builds these markers from',
-            ' * nested elements and pseudo-elements that repeat the state, and',
-            ' * paints the circle with a background image, so every layer is reset',
-            ' * to a plain filled disc. The size is pinned on all sides: an inline',
-            ' * span ignores width and height, and a flex parent would stretch a',
-            ' * bare box into a pill. */',
-            ':root body [data-state]:not([data-state="ongoing"]) {',
+            ' * in a sidebar session row, except the running spinner. The Host',
+            ' * builds these markers from nested elements and pseudo-elements that',
+            ' * repeat the state, and paints the circle with a background, so every',
+            ' * layer is reset to a plain filled disc. The size is pinned on all',
+            ' * sides: an inline span ignores width and height, and a flex parent',
+            ' * would stretch a bare box into a pill. */',
+            `${marker} {`,
             '  display: inline-block !important;',
             '  box-sizing: border-box !important;',
             '  padding: 0 !important;',
@@ -292,13 +296,13 @@ window.__ModuleLoader__.load({
             `  background: ${UNREAD_DOT_COLOR} !important;`,
             '  background-image: none !important;',
             '}',
-            ':root body [data-state]:not([data-state="ongoing"])::before,',
-            ':root body [data-state]:not([data-state="ongoing"])::after {',
+            `${marker}::before,`,
+            `${marker}::after {`,
             `  background: ${UNREAD_DOT_COLOR} !important;`,
             '  background-image: none !important;',
             '  border-radius: 999px !important;',
             '}',
-            ':root body [data-state]:not([data-state="ongoing"]) > * {',
+            `${marker} > * {`,
             `  background: ${UNREAD_DOT_COLOR} !important;`,
             '  background-image: none !important;',
             '  border-radius: 999px !important;',
