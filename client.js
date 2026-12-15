@@ -6,11 +6,11 @@
  * for archive / unarchive / delete. Both talk to routes this bundle's Host half
  * registers; the page is never reloaded, so nothing flashes.
  *
- * It also repaints the host's "finished, unread" marker red. The first attempt
- * only set `background-color`, which left the host's own painted circle in place
- * and boxed it — the marker's circle is drawn by the element's `background`
- * gradient, so the rule has to reset the image, round the box and hit the
- * innermost element that carries the state (outer wrappers carry it too).
+ * It also repaints the status dots of sidebar session rows red. The rule is
+ * scoped to those rows, because the Host uses the same `data-state` dots in
+ * file cards, tool calls and other panels. The circle is painted with a
+ * `background`, so the rule has to reset the image, round the box and hit the
+ * innermost elements that carry the state (outer wrappers carry it too).
  */
 
 const UNREAD_DOT_COLOR = '#ff2b2b'
